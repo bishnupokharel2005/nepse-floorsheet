@@ -1,0 +1,14 @@
+{
+  "backfill_enabled": true,
+  "backfill_start": "2023-07-03",
+  "weekend_rule_change_date": "2026-04-12",
+  "market_close_hour": 15,
+  "holiday_grace_hour": 18,
+  "retry_recent_days": 3,
+  "compress": false,
+  "max_repo_mb": 4000,
+  "run_budget_minutes": 40,
+  "max_dates_per_run": 25,
+  "page_size": 500,
+  "request_pause_seconds": 0.2
+}

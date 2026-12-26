@@ -1,0 +1,64 @@
+name: NEPSE floorsheet
+
+on:
+  schedule:
+    # Every 15 minutes. A cheap check decides whether anything is due: the daily
+    # floorsheet after 3 PM Nepal time, any incomplete or missing day, or backfill.
+    # When nothing is due the job ends in seconds.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:        # Actions tab -> Run workflow
+  push:
+    branches: [main]        # runs once right after you upload the repo
+
+permissions:
+  contents: write           # lets the job commit the new CSV files
+
+concurrency:
+  group: floorsheet
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Kathmandu
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is any work due?
+        id: check
+        run: python3 collect.py --check
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.work_needed == 'true'
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        if: steps.check.outputs.work_needed == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Collect floorsheets
+        if: steps.check.outputs.work_needed == 'true'
+        run: python collect.py
+
+      - name: Commit new data
+        if: always() && steps.check.outputs.work_needed == 'true'
+        run: |
+          git config user.name  "floorsheet-bot"
+          git config user.email "floorsheet-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          n=$(git diff --cached --name-only | grep -c 'floorsheet\.csv' || true)
+          git commit -m "floorsheet: ${n} day(s) added/updated"
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase
+          done
+          exit 1

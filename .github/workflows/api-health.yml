@@ -1,0 +1,23 @@
+name: NEPSE API health check
+
+on:
+  workflow_dispatch:        # Actions tab -> NEPSE API health check -> Run workflow
+  schedule:
+    - cron: "15 11 * * 1-5" # 17:00 Nepal time, Monday-Friday; a red run emails you
+
+env:
+  TZ: Asia/Kathmandu
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Test the NEPSE API
+        run: python collect.py --selftest
