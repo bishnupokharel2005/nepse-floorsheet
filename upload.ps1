@@ -88,6 +88,13 @@ if ($remotes -notcontains "origin") {
 }
 
 if (-not $pushed) {
+    # If GitHub already has commits (for example the collector's own data commits), merge them first.
+    cmd /c "git ls-remote --exit-code --heads origin main >nul 2>&1"
+    if ($LASTEXITCODE -eq 0) {
+        Step "Merging the collector's latest commits from GitHub"
+        git pull --rebase origin main
+        if ($LASTEXITCODE -ne 0) { Fail "Could not merge GitHub's changes. Run 'git status' and paste the output here." }
+    }
     Step "Pushing to GitHub (sign in if a window appears)"
     git push -u origin main
     if ($LASTEXITCODE -ne 0) { Fail "Push failed. Make sure the repository $Url exists and is empty, and that you are signed in as $User." }

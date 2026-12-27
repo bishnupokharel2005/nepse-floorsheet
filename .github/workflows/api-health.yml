@@ -1,9 +1,18 @@
-name: NEPSE API health check
+name: Health check
+
+# Runs every day at 17:00 Nepal time (also weekends). A RED run (and GitHub's email to you) means:
+#   - the NEPSE API is not answering with recent data, or
+#   - a market day is neither saved nor recorded as a holiday, or
+#   - the newest saved day is more than 10 days old.
+# Run it by hand any time: Actions -> Health check -> Run workflow.
 
 on:
-  workflow_dispatch:        # Actions tab -> NEPSE API health check -> Run workflow
+  workflow_dispatch:
   schedule:
-    - cron: "15 11 * * 1-5" # 17:00 Nepal time, Monday-Friday; a red run emails you
+    - cron: "15 11 * * *"
+
+permissions:
+  contents: read
 
 env:
   TZ: Asia/Kathmandu
@@ -14,10 +23,21 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
+      - name: Are all market days accounted for?
+        if: always()
+        run: python3 collect.py --verify
+
       - uses: actions/setup-python@v5
+        if: always()
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements.txt
-      - name: Test the NEPSE API
+
+      - name: Install dependencies
+        if: always()
+        run: pip install -r requirements.txt
+
+      - name: Is the NEPSE API answering with recent data?
+        if: always()
         run: python collect.py --selftest
