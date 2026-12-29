@@ -1,7 +1,7 @@
 {
  "backfill_supported": false,
  "backfill_tested": "2026-12-27",
- "data_through": "2026-12-28",
+ "data_through": "2026-12-29",
  "dates": {
   "2026-12-23": {
    "csv_bytes": 8129333,
@@ -26,12 +26,19 @@
    "file": "2026/2026_12_28_floorsheet.csv.gz",
    "rows": 53273,
    "status": "complete"
+  },
+  "2026-12-29": {
+   "csv_bytes": 8715759,
+   "expected": 45446,
+   "file": "2026/2026_12_29_floorsheet.csv.gz",
+   "rows": 45446,
+   "status": "complete"
   }
  },
  "last_run": {
   "forward": {
-   "latest_date": "2026-12-28",
-   "pages": 107,
+   "latest_date": "2026-12-29",
+   "pages": 91,
    "row_keys": [
     "businessDate",
     "buyerBrokerName",
@@ -49,10 +56,10 @@
     "tradeTime"
    ],
    "rows_on_first_page": 500,
-   "total": 53273
+   "total": 45446
   },
-  "started_npt": "2026-12-28 16:39"
+  "started_npt": "2026-12-29 17:46"
  },
  "tracking_since": "2026-12-27",
- "updated_utc": "2026-12-28 10:58:52"
+ "updated_utc": "2026-12-29 12:05:08"
 }
