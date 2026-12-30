@@ -33,6 +33,11 @@
    "file": "2026/2026_12_29_floorsheet.csv.gz",
    "rows": 45446,
    "status": "complete"
+  },
+  "2026-12-30": {
+   "note": "NEPSE published no floorsheet for this day",
+   "provisional": true,
+   "status": "holiday"
   }
  },
  "last_run": {
@@ -58,8 +63,8 @@
    "rows_on_first_page": 500,
    "total": 45446
   },
-  "started_npt": "2026-12-29 17:46"
+  "started_npt": "2026-12-30 22:09"
  },
  "tracking_since": "2026-12-27",
- "updated_utc": "2026-12-29 12:05:08"
+ "updated_utc": "2026-12-30 16:24:48"
 }
